@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload</title>
+</head>
+<body>
+<input type="file" name="file" id="file" accept="video/mp4,video/x-m4v" placeholder="Upload a movie">
+<button onclick="upload()">Upload</button>
+<p id="status" style="opacity: 0">uploading...</p>
+<script>
+  async function upload() {
+    document.getElementById("status").style="";
+    const fileInput = document.getElementById('file');
+    const file = fileInput.files[0];
+
+    if (!file) {
+      alert("Please select a file first!");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('video', file);
+
+    try {
+      const response = await fetch('/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (response.ok) {
+        alert("Upload successful!");
+        window.location = "/";
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+
+
+  }
+</script>
+</body>
+</html>
